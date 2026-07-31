@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Rising Heat in Asia — global type scale, palette and resets.
+   Desktop-first: the mobile pass is deliberately deferred (see README).
+   ========================================================================== */
+
+:root {
+  --orange: #e87f24;
+  --yellow: #ffc81e;
+  --cream: #fefddf;
+  --blue: #73a5ca;
+  --ink: #545454;
+  --dropcap: #995b00;
+  --paper: #ffffff;
+
+  /* Body ink for the organ panels. Their #73A5CA ground only reaches 2.97:1
+     against #545454 — well under the 4.5:1 AA needs for 16px copy — so the
+     panels get a deeper ink. The panel colour itself is unchanged. */
+  --ink-on-blue: #22333f;
+
+  --measure: 720px;
+  --gutter: max(24px, 4vw);
+}
+
+/* Drives the H1 outline reveal. Registering it lets the browser interpolate
+   the value smoothly instead of treating it as an opaque string. */
+@property --outline-width {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* --------------------------------------------------------------------------
+   Transition strip geometry.
+
+   The strip's job is to hide the join between two full-bleed scenes. When these
+   were skewed parallelograms that made the thickness a *derived* value: a band
+   tilted by θ displaces its own centre line by ±(W/2)·tanθ across the viewport,
+   so it had to be at least W·tanθ thick or the seam reappeared at the left and
+   right edges where the band had drifted off it. Everything downstream — the
+   tangent constant kept in step with the angle by hand, the counter-skew on the
+   content, the slope allowance in the mobile padding, the inflated clearance
+   the neighbouring prose had to hold — existed to service that one constraint.
+
+   Straightening the strips removes it outright: a level band covers the full
+   width at whatever thickness it happens to be. So the thickness is now simply
+   chosen, and the clearance is half of it.
+   -------------------------------------------------------------------------- */
+:root {
+  --band-h: 30svh;
+  /* A level band centred on a seam reaches half its own height either side, so
+     a section starting at that seam must hold its content clear by that much.
+     Both scroll at 1x — anything inside the reach is covered permanently, not
+     just during the transition. */
+  --strip-clear: calc(var(--band-h) / 2 + 8svh);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* The story is embedded in a CMS iframe; never let it scroll sideways. */
+  overflow-x: hidden;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 28px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2 {
+  font-family: 'Roboto Serif', serif;
+  font-optical-sizing: auto;
+  margin: 0;
+}
+
+h1 {
+  font-size: 45px;
+  font-weight: 600;
+  line-height: 55px;
+}
+
+h2 {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 42px;
+}
+
+p {
+  margin: 0 0 20px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+b,
+strong {
+  font-weight: 700;
+  color: var(--dropcap);
+}
+
+/* --------------------------------------------------------------------------
+   Shared editorial pieces
+   -------------------------------------------------------------------------- */
+
+.card {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 34px 38px 36px;
+  border-radius: 2px;
+  box-shadow: 0 18px 44px -28px rgba(84, 84, 84, 0.55);
+}
+
+/* Opening paragraph of a case study gets a Roboto Serif drop cap. */
+.dropcap::first-letter {
+  float: left;
+  font-family: 'Roboto Serif', serif;
+  font-size: 68px;
+  line-height: 54px;
+  font-weight: 600;
+  color: var(--dropcap);
+  padding: 4px 10px 0 0;
+}
+
+.blurb {
+  font-family: 'Roboto Serif', serif;
+  font-optical-sizing: auto;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 34px;
+  color: var(--ink);
+  border-left: 4px solid var(--orange);
+  padding-left: 20px;
+  margin-bottom: 26px;
+}
+
+figcaption {
+  font-size: 14px;
+  line-height: 22px;
+  font-style: italic;
+  color: rgba(84, 84, 84, 0.85);
+  margin-top: 12px;
+}
+
+a {
+  color: var(--orange);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--dropcap);
+}
+
+/* An attributed quotation: the pull-quote treatment plus a source line. */
+.quote {
+  position: relative;
+  /* Establishes the stacking context the marks below sit behind. */
+  z-index: 0;
+  font-family: 'Roboto Serif', serif;
+  font-optical-sizing: auto;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 32px;
+  border-left: 4px solid var(--orange);
+  /* Padding reserves the space the absolutely-positioned marks occupy. */
+  padding: 44px 0 66px 34px;
+  margin-bottom: 26px;
+}
+
+/* Oversized quotation marks framing the quote, in place of typed ones.
+
+   Absolutely positioned, and that is the point: as inline-blocks they took part
+   in the line they sat in, and at 72-104px the closing mark inflated the final
+   line of every quote — 32px where every other line was 28px. Zeroing their
+   width, height and line-height did not help, because an inline-block still
+   contributes a baseline. Out of inline flow they cannot affect the text at all,
+   and the quote's own padding reserves their space instead. */
+.quote::before,
+.quote::after {
+  position: absolute;
+  z-index: -1;
+  font-family: 'Roboto Serif', serif;
+  font-size: 104px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--orange);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Above the opening words … */
+.quote::before {
+  content: '\201C';
+  top: 0;
+  left: 20px;
+}
+
+/* … and below the closing ones.
+   The glyph's ink sits in the *upper* half of its em box, so `bottom: 0` left
+   it riding alongside the last line rather than under it. The negative offset
+   drops the box until the ink clears the text; the quote's bottom padding is
+   what it drops into. */
+.quote::after {
+  content: '\201D';
+  right: 4px;
+  bottom: -44px;
+}
+
+/* Source line with the interviewee's portrait as a small circle. */
+.attrib {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 26px 24px;
+  font-size: 14px;
+  line-height: 20px;
+  font-style: normal;
+  font-weight: 600;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.attrib__photo {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(84, 84, 84, 0.12);
+}
+
+.pointers {
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+
+.pointers li {
+  margin-bottom: 10px;
+}
+
+.pointers li:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Long-form prose sections on cream (Fariha, Asia, The Future)
+   -------------------------------------------------------------------------- */
+
+.prose {
+  position: relative;
+  z-index: 1;
+  background: var(--cream);
+  padding: 10svh var(--gutter);
+}
+
+/* Only the edges that actually meet a diagonal strip need to hold their content
+   clear of the band — both scroll at 1x, so anything inside its reach is covered
+   for good rather than just during the transition. Applying the clearance to
+   every edge (as this used to) left a screen of dead cream wherever a section
+   ran straight into the next scene. */
+.prose--clear-top {
+  padding-top: var(--strip-clear);
+}
+
+.prose--clear-bottom {
+  padding-bottom: var(--strip-clear);
+}
+
+.prose__inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+}
+
+.prose__block {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prose__block.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.prose h2 {
+  color: var(--dropcap);
+  margin: 46px 0 22px;
+}
+
+/* A heading that reads as body copy. Still an <h2> so the document outline and
+   screen-reader navigation stay intact — only its appearance drops to paragraph
+   size and weight, which is what the client asked for. */
+.prose h2.prose__subhead {
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--ink);
+  margin: 34px 0 20px;
+}
+
+.prose figure {
+  margin: 36px 0 40px;
+}
+
+.prose figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Phones (portrait artwork).
+
+   Breakpoint kept in step with MOBILE in src/lib/viewport.js, which is what
+   swaps the 16:9 files for the 9:16 ones.
+
+   Note every scroll-critical height in this project is in `svh`, not `vh`.
+   Mobile browsers grow `vh` as the address bar retracts, which would resize
+   every pinned stage mid-scroll and shift the story under the reader's thumb.
+   `svh` is the small-viewport height — it never changes, so the pinning maths
+   stays honest. The cost is a sliver of the next scene showing once the bar
+   hides, which is a far better trade than the whole layout jumping.
+   -------------------------------------------------------------------------- */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+    /* Slightly deeper than desktop in relative terms: the note strip carries
+       six lines of copy on a phone and the band has to hold them comfortably. */
+    --band-h: 34svh;
+  }
+
+  h1 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  h2 {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .dropcap::first-letter {
+    font-size: 52px;
+    line-height: 40px;
+  }
+
+  .blurb {
+    font-size: 18px;
+    line-height: 28px;
+    padding-left: 16px;
+  }
+
+  .quote {
+    font-size: 17px;
+    line-height: 28px;
+    padding: 32px 0 50px 24px;
+    margin-bottom: 22px;
+  }
+
+  .quote::before,
+  .quote::after {
+    font-size: 72px;
+  }
+
+  .quote::before {
+    left: 14px;
+  }
+
+  .quote::after {
+    bottom: -30px;
+  }
+
+  .attrib {
+    margin-left: 0;
+    gap: 12px;
+  }
+
+  .attrib__photo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .card {
+    padding: 24px 22px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

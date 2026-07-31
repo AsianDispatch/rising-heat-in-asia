@@ -1,0 +1,180 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" id="organ-svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+	<defs>
+		<image width="1920" height="1080" id="img1" href="graphics/organ-damage/organ-damage-01.webp" xlink:href="graphics/organ-damage/organ-damage-01.webp"/>
+		<image width="589" height="951" id="img2" href="graphics/organ-damage/organ-damage-02.webp" xlink:href="graphics/organ-damage/organ-damage-02.webp"/>
+		<image width="588" height="921" id="img3" href="graphics/organ-damage/organ-damage-03.webp" xlink:href="graphics/organ-damage/organ-damage-03.webp"/>
+		<image width="365" height="861" id="img4" href="graphics/organ-damage/organ-damage-04.webp" xlink:href="graphics/organ-damage/organ-damage-04.webp"/>
+		<image width="343" height="645" id="img5" href="graphics/organ-damage/organ-damage-05.webp" xlink:href="graphics/organ-damage/organ-damage-05.webp"/>
+		<image width="247" height="234" id="img6" href="graphics/organ-damage/organ-damage-06.webp" xlink:href="graphics/organ-damage/organ-damage-06.webp"/>
+		<image width="584" height="920" id="img7" href="graphics/organ-damage/organ-damage-07.webp" xlink:href="graphics/organ-damage/organ-damage-07.webp"/>
+		<image width="589" height="791" id="img8" href="graphics/organ-damage/organ-damage-08.webp" xlink:href="graphics/organ-damage/organ-damage-08.webp"/>
+		<image width="572" height="668" id="img9" href="graphics/organ-damage/organ-damage-09.webp" xlink:href="graphics/organ-damage/organ-damage-09.webp"/>
+		<image width="596" height="955" id="img10" href="graphics/organ-damage/organ-damage-10.webp" xlink:href="graphics/organ-damage/organ-damage-10.webp"/>
+		<image width="315" height="455" id="img11" href="graphics/organ-damage/organ-damage-11.webp" xlink:href="graphics/organ-damage/organ-damage-11.webp"/>
+		<image width="315" height="453" id="img12" href="graphics/organ-damage/organ-damage-12.webp" xlink:href="graphics/organ-damage/organ-damage-12.webp"/>
+		<image width="175" height="207" id="img13" href="graphics/organ-damage/organ-damage-13.webp" xlink:href="graphics/organ-damage/organ-damage-13.webp"/>
+		<image width="175" height="207" id="img14" href="graphics/organ-damage/organ-damage-14.webp" xlink:href="graphics/organ-damage/organ-damage-14.webp"/>
+		<image width="220" height="173" id="img15" href="graphics/organ-damage/organ-damage-15.webp" xlink:href="graphics/organ-damage/organ-damage-15.webp"/>
+		<image width="215" height="144" id="img16" href="graphics/organ-damage/organ-damage-16.webp" xlink:href="graphics/organ-damage/organ-damage-16.webp"/>
+		<image width="211" height="137" id="img17" href="graphics/organ-damage/organ-damage-17.webp" xlink:href="graphics/organ-damage/organ-damage-17.webp"/>
+		<image width="306" height="244" id="img18" href="graphics/organ-damage/organ-damage-18.webp" xlink:href="graphics/organ-damage/organ-damage-18.webp"/>
+		<image width="305" height="243" id="img19" href="graphics/organ-damage/organ-damage-19.webp" xlink:href="graphics/organ-damage/organ-damage-19.webp"/>
+		<image width="283" height="149" id="img20" href="graphics/organ-damage/organ-damage-20.webp" xlink:href="graphics/organ-damage/organ-damage-20.webp"/>
+		<image width="253" height="120" id="img21" href="graphics/organ-damage/organ-damage-21.webp" xlink:href="graphics/organ-damage/organ-damage-21.webp"/>
+		<image width="253" height="120" id="img22" href="graphics/organ-damage/organ-damage-22.webp" xlink:href="graphics/organ-damage/organ-damage-22.webp"/>
+		<image width="134" height="175" id="img23" href="graphics/organ-damage/organ-damage-23.webp" xlink:href="graphics/organ-damage/organ-damage-23.webp"/>
+		<image width="106" height="147" id="img24" href="graphics/organ-damage/organ-damage-24.webp" xlink:href="graphics/organ-damage/organ-damage-24.webp"/>
+		<image width="105" height="143" id="img25" href="graphics/organ-damage/organ-damage-25.webp" xlink:href="graphics/organ-damage/organ-damage-25.webp"/>
+		<image width="106" height="147" id="img26" href="graphics/organ-damage/organ-damage-26.webp" xlink:href="graphics/organ-damage/organ-damage-26.webp"/>
+		<image width="251" height="171" id="img27" href="graphics/organ-damage/organ-damage-27.webp" xlink:href="graphics/organ-damage/organ-damage-27.webp"/>
+		<image width="223" height="142" id="img28" href="graphics/organ-damage/organ-damage-28.webp" xlink:href="graphics/organ-damage/organ-damage-28.webp"/>
+		<image width="223" height="143" id="img29" href="graphics/organ-damage/organ-damage-29.webp" xlink:href="graphics/organ-damage/organ-damage-29.webp"/>
+		<image width="223" height="143" id="img30" href="graphics/organ-damage/organ-damage-30.webp" xlink:href="graphics/organ-damage/organ-damage-30.webp"/>
+		<image width="174" height="308" id="img31" href="graphics/organ-damage/organ-damage-31.webp" xlink:href="graphics/organ-damage/organ-damage-31.webp"/>
+		<image width="145" height="279" id="img32" href="graphics/organ-damage/organ-damage-32.webp" xlink:href="graphics/organ-damage/organ-damage-32.webp"/>
+		<image width="146" height="312" id="img33" href="graphics/organ-damage/organ-damage-33.webp" xlink:href="graphics/organ-damage/organ-damage-33.webp"/>
+		<image width="147" height="312" id="img34" href="graphics/organ-damage/organ-damage-34.webp" xlink:href="graphics/organ-damage/organ-damage-34.webp"/>
+	</defs>
+	<style>
+		#organ-svg .s0 { fill: #fefddf } 
+	</style>
+	<g id="Background">
+		<g id="Background_Image">
+			<use id="Background_Image-2" href="#img1" transform="matrix(1,0,0,1,0,0)"/>
+		</g>
+		<g id="BG_Fill_Image">
+			<path fill-rule="evenodd" class="s0" d="m0 0h1920v1080h-1920z"/>
+		</g>
+	</g>
+	<g id="Human_Body">
+		<g id="Body">
+			<g id="Pixel_layer_Image">
+				<use id="Pixel_layer_Image-2" href="#img2" transform="matrix(1,0,0,1,1073,129)"/>
+			</g>
+			<g id="Pixel_layer_Image-3">
+				<use id="Pixel_layer_Image-4" href="#img3" transform="matrix(1,0,0,1,1071,159)"/>
+			</g>
+			<g id="Pixel_layer_Image-5">
+				<use id="Pixel_layer_Image-6" href="#img4" transform="matrix(1,0,0,1,1168,219)"/>
+			</g>
+			<g id="Pixel_layer_Image-7">
+				<use id="Pixel_layer_Image-8" href="#img5" transform="matrix(1,0,0,1,1181,238)"/>
+			</g>
+			<g id="Pixel_layer_Image-9">
+				<use id="Pixel_layer_Image-10" href="#img6" transform="matrix(1,0,0,1,1275,111)"/>
+			</g>
+			<g id="Pixel_layer_Image-11">
+				<use id="Pixel_layer_Image-12" href="#img7" transform="matrix(1,0,0,1,1077,160)"/>
+			</g>
+			<g id="Pixel_layer_Image-13">
+				<use id="Pixel_layer_Image-14" href="#img8" transform="matrix(1,0,0,1,1077,289)"/>
+			</g>
+			<g id="Pixel_layer_Image-15">
+				<use id="Pixel_layer_Image-16" href="#img9" transform="matrix(1,0,0,1,1085,412)"/>
+			</g>
+			<g id="Pixel_layer_Image-17">
+				<use id="Pixel_layer_Image-18" href="#img10" transform="matrix(1,0,0,1,1075,125)"/>
+			</g>
+		</g>
+		<g id="Lungs" style="opacity: .49">
+			<g id="Lungs_Fill_Image">
+				<use id="Lungs_Fill_Image-2" href="#img11" transform="matrix(1,0,0,1,1200,252)"/>
+			</g>
+			<g id="Lungs_Outline_Image">
+				<use id="Lungs_Outline_Image-2" href="#img12" transform="matrix(1,0,0,1,1200,254)"/>
+			</g>
+		</g>
+		<g id="Stomach" style="opacity: .49">
+			<g id="Stomach_Fill_Image">
+				<use id="Stomach_Fill_Image-2" href="#img13" transform="matrix(1,0,0,1,1304,652)"/>
+			</g>
+			<g id="Stomach_Outline_Image">
+				<use id="Stomach_Outline_Image-2" href="#img14" transform="matrix(1,0,0,1,1304,651)"/>
+			</g>
+		</g>
+		<g id="Small_Intestine" style="opacity: .49">
+			<g id="Intestine_Fill_Image">
+				<use id="Intestine_Fill_Image-2" href="#img15" transform="matrix(1,0,0,1,1255,884)"/>
+			</g>
+			<g id="Intestine_curve_Image">
+				<use id="Intestine_curve_Image-2" href="#img16" transform="matrix(1,0,0,1,1258,899)"/>
+			</g>
+			<g id="Intestine_Outline_Image">
+				<use id="Intestine_Outline_Image-2" href="#img17" transform="matrix(1,0,0,1,1260,902)"/>
+			</g>
+		</g>
+		<g id="Large_Intestine" style="opacity: .49">
+			<g id="Intestine_Fill_Image-3">
+				<use id="Intestine_Fill_Image-4" href="#img18" transform="matrix(1,0,0,1,1215,836)"/>
+			</g>
+			<g id="Intestine_Outline_Image-3">
+				<use id="Intestine_Outline_Image-4" href="#img19" transform="matrix(1,0,0,1,1216,837)"/>
+			</g>
+		</g>
+		<g id="Kidney">
+			<g id="Kidney-2">
+				<use id="Untitled_-_22_July_2026_12.30.00_4_Image-2" href="#img20" transform="matrix(1,0,0,1,1236,732)"/>
+			</g>
+			<g id="Black_White_2_Image">
+				<use id="Untitled_-_22_July_2026_12.30.00_4_copy_Image-2" href="#img21" transform="matrix(1,0,0,1,1251,747)"/>
+			</g>
+			<g id="Kidney_Grey">
+				<use id="Black_White_4_Image-2" href="#img22" transform="matrix(1,0,0,1,1251,747)"/>
+			</g>
+		</g>
+		<g id="Heart">
+			<g id="Heart-2">
+				<g id="Heart_Fill_Image">
+					<use id="Heart_Fill_Image-2" href="#img23" transform="matrix(1,0,0,1,1303,502)"/>
+				</g>
+				<g id="Heart_Fill_copy_Image">
+					<use id="Heart_Fill_copy_Image-2" href="#img24" transform="matrix(1,0,0,1,1317,516)"/>
+				</g>
+				<g id="Heart_Outline_Image">
+					<use id="Heart_Outline_Image-2" href="#img25" transform="matrix(1,0,0,1,1317,518)"/>
+				</g>
+			</g>
+			<g id="Heart_Grey">
+				<g id="Black_White_3_Image">
+					<use id="Black_White_3_Image-2" href="#img26" transform="matrix(1,0,0,1,1317,516)"/>
+				</g>
+			</g>
+		</g>
+		<g id="Liver">
+			<g id="Liver-2">
+				<g id="Liver_Fill_Image">
+					<use id="Liver_Fill_Image-2" href="#img27" transform="matrix(1,0,0,1,1203,646)"/>
+				</g>
+				<g id="Liver_Fill_copy_Image">
+					<use id="Liver_Fill_copy_Image-2" href="#img28" transform="matrix(1,0,0,1,1217,661)"/>
+				</g>
+				<g id="Liver_Outline_Image">
+					<use id="Liver_Outline_Image-2" href="#img29" transform="matrix(1,0,0,1,1217,660)"/>
+				</g>
+			</g>
+			<g id="Liver_Grey">
+				<g id="Black_White_2_Image">
+					<use id="Black_White_2_Image-2" href="#img30" transform="matrix(1,0,0,1,1217,660)"/>
+				</g>
+			</g>
+		</g>
+		<g id="Brain">
+			<g id="Brain-2">
+				<g id="Brain_Fill_Image">
+					<use id="Brain_Fill_Image-2" href="#img31" transform="matrix(1,0,0,1,1276,130)"/>
+				</g>
+				<g id="Brain_Fill_copy_Image">
+					<use id="Brain_Fill_copy_Image-2" href="#img32" transform="matrix(1,0,0,1,1291,145)"/>
+				</g>
+				<g id="Brain_Outline_Image">
+					<use id="Brain_Outline_Image-2" href="#img33" transform="matrix(1,0,0,1,1289,144)"/>
+				</g>
+			</g>
+			<g id="Brain_Grey">
+				<g id="Black_White_1_Image">
+					<use id="Black_White_1_Image-2" href="#img34" transform="matrix(1,0,0,1,1289,144)"/>
+				</g>
+			</g>
+		</g>
+	</g>
+</svg>

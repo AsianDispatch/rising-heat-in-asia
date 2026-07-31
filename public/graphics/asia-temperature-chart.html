@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diverging annual temperature bars</title>
+  <style>
+    :root {
+      --chart-cool: #73A5CA;
+      --chart-warm: #E87F24;
+      --chart-text: #1F2933;
+      --chart-muted: #68717D;
+      --chart-grid: rgba(104, 113, 125, 0.24);
+      --chart-tooltip: #1F2933;
+      --chart-tooltip-text: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: transparent;
+    }
+
+    #noaa-diverging-bars-embed {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      background: transparent;
+      color: var(--chart-text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #noaa-diverging-bars-embed .plot-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    #noaa-diverging-bars-embed .bar-chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    #noaa-diverging-bars-embed .annual-bar {
+      cursor: crosshair;
+      shape-rendering: crispEdges;
+    }
+
+    #noaa-diverging-bars-embed .annual-bar:hover,
+    #noaa-diverging-bars-embed .annual-bar.is-selected {
+      stroke: var(--chart-text);
+      stroke-width: 1.5;
+    }
+
+    #noaa-diverging-bars-embed .grid-line {
+      stroke: var(--chart-grid);
+      stroke-width: 1;
+    }
+
+    #noaa-diverging-bars-embed .zero-line {
+      stroke: var(--chart-text);
+      stroke-width: 1.5;
+    }
+
+    #noaa-diverging-bars-embed .axis-tick {
+      stroke: var(--chart-grid);
+      stroke-width: 1;
+    }
+
+    #noaa-diverging-bars-embed .axis-text,
+    #noaa-diverging-bars-embed .unit-text {
+      fill: var(--chart-muted);
+      font-size: 13px;
+    }
+
+    #noaa-diverging-bars-embed .readout {
+      display: flex;
+      justify-content: center;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      min-height: 26px;
+      margin-top: 4px;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #noaa-diverging-bars-embed .readout-year {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    #noaa-diverging-bars-embed .interaction-note {
+      color: var(--chart-muted);
+      font-size: 12px;
+    }
+
+    #noaa-diverging-bars-embed .legend {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 7px;
+      color: var(--chart-muted);
+      font-size: 12px;
+    }
+
+    #noaa-diverging-bars-embed .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #noaa-diverging-bars-embed .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+    }
+
+    #noaa-diverging-bars-embed .swatch.cool {
+      background: var(--chart-cool);
+    }
+
+    #noaa-diverging-bars-embed .swatch.warm {
+      background: var(--chart-warm);
+    }
+
+    #noaa-diverging-bars-embed .source {
+      margin: 20px 0 0;
+      color: var(--chart-muted);
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    #noaa-diverging-bars-embed .source a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    #noaa-diverging-bars-embed .tooltip {
+      position: absolute;
+      z-index: 5;
+      visibility: hidden;
+      max-width: 210px;
+      padding: 7px 9px;
+      border-radius: 4px;
+      background: var(--chart-tooltip);
+      color: var(--chart-tooltip-text);
+      font-size: 13px;
+      line-height: 1.35;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 520px) {
+      #noaa-diverging-bars-embed .axis-text,
+      #noaa-diverging-bars-embed .unit-text {
+        font-size: 11px;
+      }
+
+      #noaa-diverging-bars-embed .readout {
+        gap: 4px 10px;
+      }
+
+      #noaa-diverging-bars-embed .interaction-note {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="noaa-diverging-bars-embed">
+    <div class="plot-wrap">
+      <svg class="bar-chart" viewBox="0 0 1000 350" role="img"
+        aria-label="Annual land-temperature anomalies for WMO RA II Asia from NOAA GlobalTemp, shown as diverging bars from 1900 to 2024">
+        <desc>Blue bars below zero are cooler than the 1991–2020 average. Orange bars above zero are warmer.</desc>
+
+        <g aria-hidden="true">
+          <line class="grid-line" x1="56" x2="976" y1="27.875" y2="27.875"></line>
+          <line class="zero-line" x1="56" x2="976" y1="117.25" y2="117.25"></line>
+          <line class="grid-line" x1="56" x2="976" y1="206.625" y2="206.625"></line>
+          <line class="grid-line" x1="56" x2="976" y1="296" y2="296"></line>
+        </g>
+
+        <g class="bar-layer">
+          <rect class="annual-bar" data-index="0" x="56.750" y="117.250" width="5.860" height="139.532" fill="#73A5CA" aria-label="1900: -1.5612 degrees Celsius"><title>1900: -1.5612°C</title></rect>
+          <rect class="annual-bar" data-index="1" x="64.110" y="117.250" width="5.860" height="116.983" fill="#73A5CA" aria-label="1901: -1.3089 degrees Celsius"><title>1901: -1.3089°C</title></rect>
+          <rect class="annual-bar" data-index="2" x="71.470" y="117.250" width="5.860" height="147.916" fill="#73A5CA" aria-label="1902: -1.6550 degrees Celsius"><title>1902: -1.6550°C</title></rect>
+          <rect class="annual-bar" data-index="3" x="78.830" y="117.250" width="5.860" height="149.623" fill="#73A5CA" aria-label="1903: -1.6741 degrees Celsius"><title>1903: -1.6741°C</title></rect>
+          <rect class="annual-bar" data-index="4" x="86.190" y="117.250" width="5.860" height="130.711" fill="#73A5CA" aria-label="1904: -1.4625 degrees Celsius"><title>1904: -1.4625°C</title></rect>
+          <rect class="annual-bar" data-index="5" x="93.550" y="117.250" width="5.860" height="156.085" fill="#73A5CA" aria-label="1905: -1.7464 degrees Celsius"><title>1905: -1.7464°C</title></rect>
+          <rect class="annual-bar" data-index="6" x="100.910" y="117.250" width="5.860" height="118.386" fill="#73A5CA" aria-label="1906: -1.3246 degrees Celsius"><title>1906: -1.3246°C</title></rect>
+          <rect class="annual-bar" data-index="7" x="108.270" y="117.250" width="5.860" height="154.351" fill="#73A5CA" aria-label="1907: -1.7270 degrees Celsius"><title>1907: -1.7270°C</title></rect>
+          <rect class="annual-bar" data-index="8" x="115.630" y="117.250" width="5.860" height="151.857" fill="#73A5CA" aria-label="1908: -1.6991 degrees Celsius"><title>1908: -1.6991°C</title></rect>
+          <rect class="annual-bar" data-index="9" x="122.990" y="117.250" width="5.860" height="135.805" fill="#73A5CA" aria-label="1909: -1.5195 degrees Celsius"><title>1909: -1.5195°C</title></rect>
+          <rect class="annual-bar" data-index="10" x="130.350" y="117.250" width="5.860" height="152.215" fill="#73A5CA" aria-label="1910: -1.7031 degrees Celsius"><title>1910: -1.7031°C</title></rect>
+          <rect class="annual-bar" data-index="11" x="137.710" y="117.250" width="5.860" height="146.128" fill="#73A5CA" aria-label="1911: -1.6350 degrees Celsius"><title>1911: -1.6350°C</title></rect>
+          <rect class="annual-bar" data-index="12" x="145.070" y="117.250" width="5.860" height="170.635" fill="#73A5CA" aria-label="1912: -1.9092 degrees Celsius"><title>1912: -1.9092°C</title></rect>
+          <rect class="annual-bar" data-index="13" x="152.430" y="117.250" width="5.860" height="140.256" fill="#73A5CA" aria-label="1913: -1.5693 degrees Celsius"><title>1913: -1.5693°C</title></rect>
+          <rect class="annual-bar" data-index="14" x="159.790" y="117.250" width="5.860" height="91.163" fill="#73A5CA" aria-label="1914: -1.0200 degrees Celsius"><title>1914: -1.0200°C</title></rect>
+          <rect class="annual-bar" data-index="15" x="167.150" y="117.250" width="5.860" height="121.622" fill="#73A5CA" aria-label="1915: -1.3608 degrees Celsius"><title>1915: -1.3608°C</title></rect>
+          <rect class="annual-bar" data-index="16" x="174.510" y="117.250" width="5.860" height="151.803" fill="#73A5CA" aria-label="1916: -1.6985 degrees Celsius"><title>1916: -1.6985°C</title></rect>
+          <rect class="annual-bar" data-index="17" x="181.870" y="117.250" width="5.860" height="130.076" fill="#73A5CA" aria-label="1917: -1.4554 degrees Celsius"><title>1917: -1.4554°C</title></rect>
+          <rect class="annual-bar" data-index="18" x="189.230" y="117.250" width="5.860" height="145.002" fill="#73A5CA" aria-label="1918: -1.6224 degrees Celsius"><title>1918: -1.6224°C</title></rect>
+          <rect class="annual-bar" data-index="19" x="196.590" y="117.250" width="5.860" height="135.519" fill="#73A5CA" aria-label="1919: -1.5163 degrees Celsius"><title>1919: -1.5163°C</title></rect>
+          <rect class="annual-bar" data-index="20" x="203.950" y="117.250" width="5.860" height="119.012" fill="#73A5CA" aria-label="1920: -1.3316 degrees Celsius"><title>1920: -1.3316°C</title></rect>
+          <rect class="annual-bar" data-index="21" x="211.310" y="117.250" width="5.860" height="98.304" fill="#73A5CA" aria-label="1921: -1.0999 degrees Celsius"><title>1921: -1.0999°C</title></rect>
+          <rect class="annual-bar" data-index="22" x="218.670" y="117.250" width="5.860" height="113.685" fill="#73A5CA" aria-label="1922: -1.2720 degrees Celsius"><title>1922: -1.2720°C</title></rect>
+          <rect class="annual-bar" data-index="23" x="226.030" y="117.250" width="5.860" height="118.145" fill="#73A5CA" aria-label="1923: -1.3219 degrees Celsius"><title>1923: -1.3219°C</title></rect>
+          <rect class="annual-bar" data-index="24" x="233.390" y="117.250" width="5.860" height="97.651" fill="#73A5CA" aria-label="1924: -1.0926 degrees Celsius"><title>1924: -1.0926°C</title></rect>
+          <rect class="annual-bar" data-index="25" x="240.750" y="117.250" width="5.860" height="101.923" fill="#73A5CA" aria-label="1925: -1.1404 degrees Celsius"><title>1925: -1.1404°C</title></rect>
+          <rect class="annual-bar" data-index="26" x="248.110" y="117.250" width="5.860" height="91.735" fill="#73A5CA" aria-label="1926: -1.0264 degrees Celsius"><title>1926: -1.0264°C</title></rect>
+          <rect class="annual-bar" data-index="27" x="255.470" y="117.250" width="5.860" height="124.213" fill="#73A5CA" aria-label="1927: -1.3898 degrees Celsius"><title>1927: -1.3898°C</title></rect>
+          <rect class="annual-bar" data-index="28" x="262.830" y="117.250" width="5.860" height="117.921" fill="#73A5CA" aria-label="1928: -1.3194 degrees Celsius"><title>1928: -1.3194°C</title></rect>
+          <rect class="annual-bar" data-index="29" x="270.190" y="117.250" width="5.860" height="157.497" fill="#73A5CA" aria-label="1929: -1.7622 degrees Celsius"><title>1929: -1.7622°C</title></rect>
+          <rect class="annual-bar" data-index="30" x="277.550" y="117.250" width="5.860" height="121.210" fill="#73A5CA" aria-label="1930: -1.3562 degrees Celsius"><title>1930: -1.3562°C</title></rect>
+          <rect class="annual-bar" data-index="31" x="284.910" y="117.250" width="5.860" height="125.474" fill="#73A5CA" aria-label="1931: -1.4039 degrees Celsius"><title>1931: -1.4039°C</title></rect>
+          <rect class="annual-bar" data-index="32" x="292.270" y="117.250" width="5.860" height="78.123" fill="#73A5CA" aria-label="1932: -0.8741 degrees Celsius"><title>1932: -0.8741°C</title></rect>
+          <rect class="annual-bar" data-index="33" x="299.630" y="117.250" width="5.860" height="148.291" fill="#73A5CA" aria-label="1933: -1.6592 degrees Celsius"><title>1933: -1.6592°C</title></rect>
+          <rect class="annual-bar" data-index="34" x="306.990" y="117.250" width="5.860" height="116.009" fill="#73A5CA" aria-label="1934: -1.2980 degrees Celsius"><title>1934: -1.2980°C</title></rect>
+          <rect class="annual-bar" data-index="35" x="314.350" y="117.250" width="5.860" height="112.586" fill="#73A5CA" aria-label="1935: -1.2597 degrees Celsius"><title>1935: -1.2597°C</title></rect>
+          <rect class="annual-bar" data-index="36" x="321.710" y="117.250" width="5.860" height="118.672" fill="#73A5CA" aria-label="1936: -1.3278 degrees Celsius"><title>1936: -1.3278°C</title></rect>
+          <rect class="annual-bar" data-index="37" x="329.070" y="117.250" width="5.860" height="118.198" fill="#73A5CA" aria-label="1937: -1.3225 degrees Celsius"><title>1937: -1.3225°C</title></rect>
+          <rect class="annual-bar" data-index="38" x="336.430" y="117.250" width="5.860" height="82.994" fill="#73A5CA" aria-label="1938: -0.9286 degrees Celsius"><title>1938: -0.9286°C</title></rect>
+          <rect class="annual-bar" data-index="39" x="343.790" y="117.250" width="5.860" height="74.423" fill="#73A5CA" aria-label="1939: -0.8327 degrees Celsius"><title>1939: -0.8327°C</title></rect>
+          <rect class="annual-bar" data-index="40" x="351.150" y="117.250" width="5.860" height="92.128" fill="#73A5CA" aria-label="1940: -1.0308 degrees Celsius"><title>1940: -1.0308°C</title></rect>
+          <rect class="annual-bar" data-index="41" x="358.510" y="117.250" width="5.860" height="97.741" fill="#73A5CA" aria-label="1941: -1.0936 degrees Celsius"><title>1941: -1.0936°C</title></rect>
+          <rect class="annual-bar" data-index="42" x="365.870" y="117.250" width="5.860" height="90.206" fill="#73A5CA" aria-label="1942: -1.0093 degrees Celsius"><title>1942: -1.0093°C</title></rect>
+          <rect class="annual-bar" data-index="43" x="373.230" y="117.250" width="5.860" height="73.386" fill="#73A5CA" aria-label="1943: -0.8211 degrees Celsius"><title>1943: -0.8211°C</title></rect>
+          <rect class="annual-bar" data-index="44" x="380.590" y="117.250" width="5.860" height="74.968" fill="#73A5CA" aria-label="1944: -0.8388 degrees Celsius"><title>1944: -0.8388°C</title></rect>
+          <rect class="annual-bar" data-index="45" x="387.950" y="117.250" width="5.860" height="108.153" fill="#73A5CA" aria-label="1945: -1.2101 degrees Celsius"><title>1945: -1.2101°C</title></rect>
+          <rect class="annual-bar" data-index="46" x="395.310" y="117.250" width="5.860" height="103.773" fill="#73A5CA" aria-label="1946: -1.1611 degrees Celsius"><title>1946: -1.1611°C</title></rect>
+          <rect class="annual-bar" data-index="47" x="402.670" y="117.250" width="5.860" height="98.759" fill="#73A5CA" aria-label="1947: -1.1050 degrees Celsius"><title>1947: -1.1050°C</title></rect>
+          <rect class="annual-bar" data-index="48" x="410.030" y="117.250" width="5.860" height="60.444" fill="#73A5CA" aria-label="1948: -0.6763 degrees Celsius"><title>1948: -0.6763°C</title></rect>
+          <rect class="annual-bar" data-index="49" x="417.390" y="117.250" width="5.860" height="105.874" fill="#73A5CA" aria-label="1949: -1.1846 degrees Celsius"><title>1949: -1.1846°C</title></rect>
+          <rect class="annual-bar" data-index="50" x="424.750" y="117.250" width="5.860" height="136.708" fill="#73A5CA" aria-label="1950: -1.5296 degrees Celsius"><title>1950: -1.5296°C</title></rect>
+          <rect class="annual-bar" data-index="51" x="432.110" y="117.250" width="5.860" height="90.072" fill="#73A5CA" aria-label="1951: -1.0078 degrees Celsius"><title>1951: -1.0078°C</title></rect>
+          <rect class="annual-bar" data-index="52" x="439.470" y="117.250" width="5.860" height="133.321" fill="#73A5CA" aria-label="1952: -1.4917 degrees Celsius"><title>1952: -1.4917°C</title></rect>
+          <rect class="annual-bar" data-index="53" x="446.830" y="117.250" width="5.860" height="67.648" fill="#73A5CA" aria-label="1953: -0.7569 degrees Celsius"><title>1953: -0.7569°C</title></rect>
+          <rect class="annual-bar" data-index="54" x="454.190" y="117.250" width="5.860" height="121.523" fill="#73A5CA" aria-label="1954: -1.3597 degrees Celsius"><title>1954: -1.3597°C</title></rect>
+          <rect class="annual-bar" data-index="55" x="461.550" y="117.250" width="5.860" height="104.739" fill="#73A5CA" aria-label="1955: -1.1719 degrees Celsius"><title>1955: -1.1719°C</title></rect>
+          <rect class="annual-bar" data-index="56" x="468.910" y="117.250" width="5.860" height="132.159" fill="#73A5CA" aria-label="1956: -1.4787 degrees Celsius"><title>1956: -1.4787°C</title></rect>
+          <rect class="annual-bar" data-index="57" x="476.270" y="117.250" width="5.860" height="132.650" fill="#73A5CA" aria-label="1957: -1.4842 degrees Celsius"><title>1957: -1.4842°C</title></rect>
+          <rect class="annual-bar" data-index="58" x="483.630" y="117.250" width="5.860" height="110.843" fill="#73A5CA" aria-label="1958: -1.2402 degrees Celsius"><title>1958: -1.2402°C</title></rect>
+          <rect class="annual-bar" data-index="59" x="490.990" y="117.250" width="5.860" height="85.737" fill="#73A5CA" aria-label="1959: -0.9593 degrees Celsius"><title>1959: -0.9593°C</title></rect>
+          <rect class="annual-bar" data-index="60" x="498.350" y="117.250" width="5.860" height="119.620" fill="#73A5CA" aria-label="1960: -1.3384 degrees Celsius"><title>1960: -1.3384°C</title></rect>
+          <rect class="annual-bar" data-index="61" x="505.710" y="117.250" width="5.860" height="83.807" fill="#73A5CA" aria-label="1961: -0.9377 degrees Celsius"><title>1961: -0.9377°C</title></rect>
+          <rect class="annual-bar" data-index="62" x="513.070" y="117.250" width="5.860" height="68.694" fill="#73A5CA" aria-label="1962: -0.7686 degrees Celsius"><title>1962: -0.7686°C</title></rect>
+          <rect class="annual-bar" data-index="63" x="520.430" y="117.250" width="5.860" height="64.833" fill="#73A5CA" aria-label="1963: -0.7254 degrees Celsius"><title>1963: -0.7254°C</title></rect>
+          <rect class="annual-bar" data-index="64" x="527.790" y="117.250" width="5.860" height="128.709" fill="#73A5CA" aria-label="1964: -1.4401 degrees Celsius"><title>1964: -1.4401°C</title></rect>
+          <rect class="annual-bar" data-index="65" x="535.150" y="117.250" width="5.860" height="109.940" fill="#73A5CA" aria-label="1965: -1.2301 degrees Celsius"><title>1965: -1.2301°C</title></rect>
+          <rect class="annual-bar" data-index="66" x="542.510" y="117.250" width="5.860" height="117.260" fill="#73A5CA" aria-label="1966: -1.3120 degrees Celsius"><title>1966: -1.3120°C</title></rect>
+          <rect class="annual-bar" data-index="67" x="549.870" y="117.250" width="5.860" height="82.770" fill="#73A5CA" aria-label="1967: -0.9261 degrees Celsius"><title>1967: -0.9261°C</title></rect>
+          <rect class="annual-bar" data-index="68" x="557.230" y="117.250" width="5.860" height="113.095" fill="#73A5CA" aria-label="1968: -1.2654 degrees Celsius"><title>1968: -1.2654°C</title></rect>
+          <rect class="annual-bar" data-index="69" x="564.590" y="117.250" width="5.860" height="155.504" fill="#73A5CA" aria-label="1969: -1.7399 degrees Celsius"><title>1969: -1.7399°C</title></rect>
+          <rect class="annual-bar" data-index="70" x="571.950" y="117.250" width="5.860" height="105.999" fill="#73A5CA" aria-label="1970: -1.1860 degrees Celsius"><title>1970: -1.1860°C</title></rect>
+          <rect class="annual-bar" data-index="71" x="579.310" y="117.250" width="5.860" height="82.359" fill="#73A5CA" aria-label="1971: -0.9215 degrees Celsius"><title>1971: -0.9215°C</title></rect>
+          <rect class="annual-bar" data-index="72" x="586.670" y="117.250" width="5.860" height="132.758" fill="#73A5CA" aria-label="1972: -1.4854 degrees Celsius"><title>1972: -1.4854°C</title></rect>
+          <rect class="annual-bar" data-index="73" x="594.030" y="117.250" width="5.860" height="60.310" fill="#73A5CA" aria-label="1973: -0.6748 degrees Celsius"><title>1973: -0.6748°C</title></rect>
+          <rect class="annual-bar" data-index="74" x="601.390" y="117.250" width="5.860" height="130.067" fill="#73A5CA" aria-label="1974: -1.4553 degrees Celsius"><title>1974: -1.4553°C</title></rect>
+          <rect class="annual-bar" data-index="75" x="608.750" y="117.250" width="5.860" height="55.189" fill="#73A5CA" aria-label="1975: -0.6175 degrees Celsius"><title>1975: -0.6175°C</title></rect>
+          <rect class="annual-bar" data-index="76" x="616.110" y="117.250" width="5.860" height="128.119" fill="#73A5CA" aria-label="1976: -1.4335 degrees Celsius"><title>1976: -1.4335°C</title></rect>
+          <rect class="annual-bar" data-index="77" x="623.470" y="117.250" width="5.860" height="92.199" fill="#73A5CA" aria-label="1977: -1.0316 degrees Celsius"><title>1977: -1.0316°C</title></rect>
+          <rect class="annual-bar" data-index="78" x="630.830" y="117.250" width="5.860" height="74.494" fill="#73A5CA" aria-label="1978: -0.8335 degrees Celsius"><title>1978: -0.8335°C</title></rect>
+          <rect class="annual-bar" data-index="79" x="638.190" y="117.250" width="5.860" height="93.156" fill="#73A5CA" aria-label="1979: -1.0423 degrees Celsius"><title>1979: -1.0423°C</title></rect>
+          <rect class="annual-bar" data-index="80" x="645.550" y="117.250" width="5.860" height="78.024" fill="#73A5CA" aria-label="1980: -0.8730 degrees Celsius"><title>1980: -0.8730°C</title></rect>
+          <rect class="annual-bar" data-index="81" x="652.910" y="117.250" width="5.860" height="42.364" fill="#73A5CA" aria-label="1981: -0.4740 degrees Celsius"><title>1981: -0.4740°C</title></rect>
+          <rect class="annual-bar" data-index="82" x="660.270" y="117.250" width="5.860" height="79.669" fill="#73A5CA" aria-label="1982: -0.8914 degrees Celsius"><title>1982: -0.8914°C</title></rect>
+          <rect class="annual-bar" data-index="83" x="667.630" y="117.250" width="5.860" height="39.307" fill="#73A5CA" aria-label="1983: -0.4398 degrees Celsius"><title>1983: -0.4398°C</title></rect>
+          <rect class="annual-bar" data-index="84" x="674.990" y="117.250" width="5.860" height="114.615" fill="#73A5CA" aria-label="1984: -1.2824 degrees Celsius"><title>1984: -1.2824°C</title></rect>
+          <rect class="annual-bar" data-index="85" x="682.350" y="117.250" width="5.860" height="92.289" fill="#73A5CA" aria-label="1985: -1.0326 degrees Celsius"><title>1985: -1.0326°C</title></rect>
+          <rect class="annual-bar" data-index="86" x="689.710" y="117.250" width="5.860" height="75.522" fill="#73A5CA" aria-label="1986: -0.8450 degrees Celsius"><title>1986: -0.8450°C</title></rect>
+          <rect class="annual-bar" data-index="87" x="697.070" y="117.250" width="5.860" height="94.371" fill="#73A5CA" aria-label="1987: -1.0559 degrees Celsius"><title>1987: -1.0559°C</title></rect>
+          <rect class="annual-bar" data-index="88" x="704.430" y="117.250" width="5.860" height="29.512" fill="#73A5CA" aria-label="1988: -0.3302 degrees Celsius"><title>1988: -0.3302°C</title></rect>
+          <rect class="annual-bar" data-index="89" x="711.790" y="117.250" width="5.860" height="44.884" fill="#73A5CA" aria-label="1989: -0.5022 degrees Celsius"><title>1989: -0.5022°C</title></rect>
+          <rect class="annual-bar" data-index="90" x="719.150" y="117.250" width="5.860" height="18.447" fill="#73A5CA" aria-label="1990: -0.2064 degrees Celsius"><title>1990: -0.2064°C</title></rect>
+          <rect class="annual-bar" data-index="91" x="726.510" y="117.250" width="5.860" height="40.424" fill="#73A5CA" aria-label="1991: -0.4523 degrees Celsius"><title>1991: -0.4523°C</title></rect>
+          <rect class="annual-bar" data-index="92" x="733.870" y="117.250" width="5.860" height="83.655" fill="#73A5CA" aria-label="1992: -0.9360 degrees Celsius"><title>1992: -0.9360°C</title></rect>
+          <rect class="annual-bar" data-index="93" x="741.230" y="117.250" width="5.860" height="66.388" fill="#73A5CA" aria-label="1993: -0.7428 degrees Celsius"><title>1993: -0.7428°C</title></rect>
+          <rect class="annual-bar" data-index="94" x="748.590" y="117.250" width="5.860" height="47.396" fill="#73A5CA" aria-label="1994: -0.5303 degrees Celsius"><title>1994: -0.5303°C</title></rect>
+          <rect class="annual-bar" data-index="95" x="755.950" y="108.625" width="5.860" height="8.625" fill="#E87F24" aria-label="1995: +0.0965 degrees Celsius"><title>1995: +0.0965°C</title></rect>
+          <rect class="annual-bar" data-index="96" x="763.310" y="117.250" width="5.860" height="65.494" fill="#73A5CA" aria-label="1996: -0.7328 degrees Celsius"><title>1996: -0.7328°C</title></rect>
+          <rect class="annual-bar" data-index="97" x="770.670" y="117.250" width="5.860" height="23.309" fill="#73A5CA" aria-label="1997: -0.2608 degrees Celsius"><title>1997: -0.2608°C</title></rect>
+          <rect class="annual-bar" data-index="98" x="778.030" y="117.250" width="5.860" height="24.650" fill="#73A5CA" aria-label="1998: -0.2758 degrees Celsius"><title>1998: -0.2758°C</title></rect>
+          <rect class="annual-bar" data-index="99" x="785.390" y="117.250" width="5.860" height="21.477" fill="#73A5CA" aria-label="1999: -0.2403 degrees Celsius"><title>1999: -0.2403°C</title></rect>
+          <rect class="annual-bar" data-index="100" x="792.750" y="117.250" width="5.860" height="36.608" fill="#73A5CA" aria-label="2000: -0.4096 degrees Celsius"><title>2000: -0.4096°C</title></rect>
+          <rect class="annual-bar" data-index="101" x="800.110" y="117.250" width="5.860" height="13.120" fill="#73A5CA" aria-label="2001: -0.1468 degrees Celsius"><title>2001: -0.1468°C</title></rect>
+          <rect class="annual-bar" data-index="102" x="807.470" y="109.492" width="5.860" height="7.758" fill="#E87F24" aria-label="2002: +0.0868 degrees Celsius"><title>2002: +0.0868°C</title></rect>
+          <rect class="annual-bar" data-index="103" x="814.830" y="117.250" width="5.860" height="1.099" fill="#73A5CA" aria-label="2003: -0.0123 degrees Celsius"><title>2003: -0.0123°C</title></rect>
+          <rect class="annual-bar" data-index="104" x="822.190" y="117.250" width="5.860" height="7.954" fill="#73A5CA" aria-label="2004: -0.0890 degrees Celsius"><title>2004: -0.0890°C</title></rect>
+          <rect class="annual-bar" data-index="105" x="829.550" y="107.481" width="5.860" height="9.769" fill="#E87F24" aria-label="2005: +0.1093 degrees Celsius"><title>2005: +0.1093°C</title></rect>
+          <rect class="annual-bar" data-index="106" x="836.910" y="117.250" width="5.860" height="9.724" fill="#73A5CA" aria-label="2006: -0.1088 degrees Celsius"><title>2006: -0.1088°C</title></rect>
+          <rect class="annual-bar" data-index="107" x="844.270" y="65.850" width="5.860" height="51.400" fill="#E87F24" aria-label="2007: +0.5751 degrees Celsius"><title>2007: +0.5751°C</title></rect>
+          <rect class="annual-bar" data-index="108" x="851.630" y="97.874" width="5.860" height="19.377" fill="#E87F24" aria-label="2008: +0.2168 degrees Celsius"><title>2008: +0.2168°C</title></rect>
+          <rect class="annual-bar" data-index="109" x="858.990" y="117.250" width="5.860" height="11.628" fill="#73A5CA" aria-label="2009: -0.1301 degrees Celsius"><title>2009: -0.1301°C</title></rect>
+          <rect class="annual-bar" data-index="110" x="866.350" y="117.250" width="5.860" height="2.065" fill="#73A5CA" aria-label="2010: -0.0231 degrees Celsius"><title>2010: -0.0231°C</title></rect>
+          <rect class="annual-bar" data-index="111" x="873.710" y="111.593" width="5.860" height="5.657" fill="#E87F24" aria-label="2011: +0.0633 degrees Celsius"><title>2011: +0.0633°C</title></rect>
+          <rect class="annual-bar" data-index="112" x="881.070" y="117.250" width="5.860" height="13.067" fill="#73A5CA" aria-label="2012: -0.1462 degrees Celsius"><title>2012: -0.1462°C</title></rect>
+          <rect class="annual-bar" data-index="113" x="888.430" y="101.314" width="5.860" height="15.936" fill="#E87F24" aria-label="2013: +0.1783 degrees Celsius"><title>2013: +0.1783°C</title></rect>
+          <rect class="annual-bar" data-index="114" x="895.790" y="117.250" width="5.860" height="2.994" fill="#73A5CA" aria-label="2014: -0.0335 degrees Celsius"><title>2014: -0.0335°C</title></rect>
+          <rect class="annual-bar" data-index="115" x="903.150" y="62.553" width="5.860" height="54.698" fill="#E87F24" aria-label="2015: +0.6120 degrees Celsius"><title>2015: +0.6120°C</title></rect>
+          <rect class="annual-bar" data-index="116" x="910.510" y="63.214" width="5.860" height="54.036" fill="#E87F24" aria-label="2016: +0.6046 degrees Celsius"><title>2016: +0.6046°C</title></rect>
+          <rect class="annual-bar" data-index="117" x="917.870" y="57.226" width="5.860" height="60.024" fill="#E87F24" aria-label="2017: +0.6716 degrees Celsius"><title>2017: +0.6716°C</title></rect>
+          <rect class="annual-bar" data-index="118" x="925.230" y="87.917" width="5.860" height="29.333" fill="#E87F24" aria-label="2018: +0.3282 degrees Celsius"><title>2018: +0.3282°C</title></rect>
+          <rect class="annual-bar" data-index="119" x="932.590" y="58.200" width="5.860" height="59.050" fill="#E87F24" aria-label="2019: +0.6607 degrees Celsius"><title>2019: +0.6607°C</title></rect>
+          <rect class="annual-bar" data-index="120" x="939.950" y="21.851" width="5.860" height="95.399" fill="#E87F24" aria-label="2020: +1.0674 degrees Celsius"><title>2020: +1.0674°C</title></rect>
+          <rect class="annual-bar" data-index="121" x="947.310" y="69.801" width="5.860" height="47.449" fill="#E87F24" aria-label="2021: +0.5309 degrees Celsius"><title>2021: +0.5309°C</title></rect>
+          <rect class="annual-bar" data-index="122" x="954.670" y="47.806" width="5.860" height="69.444" fill="#E87F24" aria-label="2022: +0.7770 degrees Celsius"><title>2022: +0.7770°C</title></rect>
+          <rect class="annual-bar" data-index="123" x="962.030" y="32.031" width="5.860" height="85.219" fill="#E87F24" aria-label="2023: +0.9535 degrees Celsius"><title>2023: +0.9535°C</title></rect>
+          <rect class="annual-bar" data-index="124" x="969.390" y="23.022" width="5.860" height="94.228" fill="#E87F24" aria-label="2024: +1.0543 degrees Celsius"><title>2024: +1.0543°C</title></rect>
+        </g>
+
+        <g aria-hidden="true">
+          <text class="unit-text" x="56" y="13">°C anomaly</text>
+          <text class="axis-text" x="46" y="32" text-anchor="end">+1</text>
+          <text class="axis-text" x="46" y="121" text-anchor="end">0</text>
+          <text class="axis-text" x="46" y="211" text-anchor="end">−1</text>
+          <text class="axis-text" x="46" y="300" text-anchor="end">−2</text>
+
+          <line class="axis-tick" x1="59.68" x2="59.68" y1="299" y2="305"></line>
+          <text class="axis-text" x="59.68" y="325" text-anchor="start">1900</text>
+          <line class="axis-tick" x1="206.88" x2="206.88" y1="299" y2="305"></line>
+          <text class="axis-text" x="206.88" y="325" text-anchor="middle">1920</text>
+          <line class="axis-tick" x1="354.08" x2="354.08" y1="299" y2="305"></line>
+          <text class="axis-text" x="354.08" y="325" text-anchor="middle">1940</text>
+          <line class="axis-tick" x1="501.28" x2="501.28" y1="299" y2="305"></line>
+          <text class="axis-text" x="501.28" y="325" text-anchor="middle">1960</text>
+          <line class="axis-tick" x1="648.48" x2="648.48" y1="299" y2="305"></line>
+          <text class="axis-text" x="648.48" y="325" text-anchor="middle">1980</text>
+          <line class="axis-tick" x1="795.68" x2="795.68" y1="299" y2="305"></line>
+          <text class="axis-text" x="795.68" y="325" text-anchor="middle">2000</text>
+          <line class="axis-tick" x1="972.32" x2="972.32" y1="299" y2="305"></line>
+          <text class="axis-text" x="972.32" y="325" text-anchor="end">2024</text>
+        </g>
+      </svg>
+
+      <div class="tooltip" role="tooltip"></div>
+    </div>
+
+    <div class="readout" aria-live="polite">
+      <span class="readout-year">2024</span>
+      <span class="readout-value">+1.05°C</span>
+      <span class="readout-context">above the 1991–2020 average</span>
+      <span class="interaction-note">Hover or tap a bar · click to pin</span>
+    </div>
+
+    <div class="legend" aria-label="Bar colours">
+      <span class="legend-item"><i class="swatch cool" aria-hidden="true"></i>Below baseline</span>
+      <span class="legend-item"><i class="swatch warm" aria-hidden="true"></i>Above baseline</span>
+    </div>
+
+    <p class="source">
+      <a href="https://www.jkclimate.fr/RegionalDashboard/wmo_ra_ii.html"
+        target="_blank" rel="noopener noreferrer">WMO</a> • Annual Regional mean temperature for WMO RA 2 Asia (°C, difference from the 1991-2020 average) from NOAAGlobal Temp 1900-2024.
+    </p>
+  </div>
+
+  <script>
+    (() => {
+      const data = [{"year":1900,"value":-1.5612},{"year":1901,"value":-1.3089},{"year":1902,"value":-1.655},{"year":1903,"value":-1.6741},{"year":1904,"value":-1.4625},{"year":1905,"value":-1.7464},{"year":1906,"value":-1.3246},{"year":1907,"value":-1.727},{"year":1908,"value":-1.6991},{"year":1909,"value":-1.5195},{"year":1910,"value":-1.7031},{"year":1911,"value":-1.635},{"year":1912,"value":-1.9092},{"year":1913,"value":-1.5693},{"year":1914,"value":-1.02},{"year":1915,"value":-1.3608},{"year":1916,"value":-1.6985},{"year":1917,"value":-1.4554},{"year":1918,"value":-1.6224},{"year":1919,"value":-1.5163},{"year":1920,"value":-1.3316},{"year":1921,"value":-1.0999},{"year":1922,"value":-1.272},{"year":1923,"value":-1.3219},{"year":1924,"value":-1.0926},{"year":1925,"value":-1.1404},{"year":1926,"value":-1.0264},{"year":1927,"value":-1.3898},{"year":1928,"value":-1.3194},{"year":1929,"value":-1.7622},{"year":1930,"value":-1.3562},{"year":1931,"value":-1.4039},{"year":1932,"value":-0.8741},{"year":1933,"value":-1.6592},{"year":1934,"value":-1.298},{"year":1935,"value":-1.2597},{"year":1936,"value":-1.3278},{"year":1937,"value":-1.3225},{"year":1938,"value":-0.9286},{"year":1939,"value":-0.8327},{"year":1940,"value":-1.0308},{"year":1941,"value":-1.0936},{"year":1942,"value":-1.0093},{"year":1943,"value":-0.8211},{"year":1944,"value":-0.8388},{"year":1945,"value":-1.2101},{"year":1946,"value":-1.1611},{"year":1947,"value":-1.105},{"year":1948,"value":-0.6763},{"year":1949,"value":-1.1846},{"year":1950,"value":-1.5296},{"year":1951,"value":-1.0078},{"year":1952,"value":-1.4917},{"year":1953,"value":-0.7569},{"year":1954,"value":-1.3597},{"year":1955,"value":-1.1719},{"year":1956,"value":-1.4787},{"year":1957,"value":-1.4842},{"year":1958,"value":-1.2402},{"year":1959,"value":-0.9593},{"year":1960,"value":-1.3384},{"year":1961,"value":-0.9377},{"year":1962,"value":-0.7686},{"year":1963,"value":-0.7254},{"year":1964,"value":-1.4401},{"year":1965,"value":-1.2301},{"year":1966,"value":-1.312},{"year":1967,"value":-0.9261},{"year":1968,"value":-1.2654},{"year":1969,"value":-1.7399},{"year":1970,"value":-1.186},{"year":1971,"value":-0.9215},{"year":1972,"value":-1.4854},{"year":1973,"value":-0.6748},{"year":1974,"value":-1.4553},{"year":1975,"value":-0.6175},{"year":1976,"value":-1.4335},{"year":1977,"value":-1.0316},{"year":1978,"value":-0.8335},{"year":1979,"value":-1.0423},{"year":1980,"value":-0.873},{"year":1981,"value":-0.474},{"year":1982,"value":-0.8914},{"year":1983,"value":-0.4398},{"year":1984,"value":-1.2824},{"year":1985,"value":-1.0326},{"year":1986,"value":-0.845},{"year":1987,"value":-1.0559},{"year":1988,"value":-0.3302},{"year":1989,"value":-0.5022},{"year":1990,"value":-0.2064},{"year":1991,"value":-0.4523},{"year":1992,"value":-0.936},{"year":1993,"value":-0.7428},{"year":1994,"value":-0.5303},{"year":1995,"value":0.0965},{"year":1996,"value":-0.7328},{"year":1997,"value":-0.2608},{"year":1998,"value":-0.2758},{"year":1999,"value":-0.2403},{"year":2000,"value":-0.4096},{"year":2001,"value":-0.1468},{"year":2002,"value":0.0868},{"year":2003,"value":-0.0123},{"year":2004,"value":-0.089},{"year":2005,"value":0.1093},{"year":2006,"value":-0.1088},{"year":2007,"value":0.5751},{"year":2008,"value":0.2168},{"year":2009,"value":-0.1301},{"year":2010,"value":-0.0231},{"year":2011,"value":0.0633},{"year":2012,"value":-0.1462},{"year":2013,"value":0.1783},{"year":2014,"value":-0.0335},{"year":2015,"value":0.612},{"year":2016,"value":0.6046},{"year":2017,"value":0.6716},{"year":2018,"value":0.3282},{"year":2019,"value":0.6607},{"year":2020,"value":1.0674},{"year":2021,"value":0.5309},{"year":2022,"value":0.777},{"year":2023,"value":0.9535},{"year":2024,"value":1.0543}];
+      const root = document.getElementById("noaa-diverging-bars-embed");
+      const plotWrap = root.querySelector(".plot-wrap");
+      const bars = Array.from(root.querySelectorAll(".annual-bar"));
+      const tooltip = root.querySelector(".tooltip");
+      const yearOutput = root.querySelector(".readout-year");
+      const valueOutput = root.querySelector(".readout-value");
+      const contextOutput = root.querySelector(".readout-context");
+      let pinnedIndex = null;
+
+      const signed = value =>
+        (value > 0 ? "+" : value < 0 ? "−" : "") + Math.abs(value).toFixed(2);
+
+      const updateReadout = row => {
+        yearOutput.textContent = row.year;
+        valueOutput.textContent = signed(row.value) + "°C";
+        contextOutput.textContent = row.value >= 0
+          ? "above the 1991–2020 average"
+          : "below the 1991–2020 average";
+      };
+
+      const showTooltip = (bar, row) => {
+        updateReadout(row);
+        tooltip.textContent = row.year + " · " + signed(row.value) + "°C";
+        tooltip.style.visibility = "visible";
+
+        requestAnimationFrame(() => {
+          const hostBox = plotWrap.getBoundingClientRect();
+          const barBox = bar.getBoundingClientRect();
+          const tipWidth = tooltip.offsetWidth;
+          const centered = barBox.left - hostBox.left + barBox.width / 2 - tipWidth / 2;
+          tooltip.style.left =
+            Math.max(4, Math.min(hostBox.width - tipWidth - 4, centered)) + "px";
+          tooltip.style.top =
+            Math.max(0, barBox.top - hostBox.top - tooltip.offsetHeight - 7) + "px";
+        });
+      };
+
+      const hideTooltip = () => {
+        tooltip.style.visibility = "hidden";
+        if (pinnedIndex === null) updateReadout(data[data.length - 1]);
+      };
+
+      bars.forEach((bar, index) => {
+        const row = data[index];
+
+        bar.addEventListener("pointerenter", () => {
+          if (pinnedIndex === null) showTooltip(bar, row);
+        });
+
+        bar.addEventListener("pointerleave", () => {
+          if (pinnedIndex === null) hideTooltip();
+        });
+
+        bar.addEventListener("click", () => {
+          bars.forEach(node => node.classList.remove("is-selected"));
+          pinnedIndex = index;
+          bar.classList.add("is-selected");
+          showTooltip(bar, row);
+        });
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          pinnedIndex = null;
+          bars.forEach(node => node.classList.remove("is-selected"));
+          hideTooltip();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+

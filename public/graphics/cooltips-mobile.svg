@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" role="img" id="tips-svg" preserveAspectRatio="xMidYMid meet" width="100%" height="100%">
+  <title>Six clickable cooling-tip illustrations, vertical layout</title>
+  <desc>Six transparent interactive regions arranged in three rows of two.</desc>
+
+  <image x="0" y="0" width="1080" height="1920" preserveAspectRatio="none" href="graphics/cooltips-mobile/cooltips-mobile-01.webp" xlink:href="graphics/cooltips-mobile/cooltips-mobile-01.webp" />
+
+  
+<g id="water-bottle" data-name="Water bottle" aria-label="Water bottle" class="interactive-region"><path data-name="Water bottle" aria-label="Water bottle" d="M90 109H524V645H90Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Water bottle</title>
+    </path></g><g id="avoid-direct-sun" data-name="Avoid direct sun" aria-label="Avoid direct sun" class="interactive-region"><path data-name="Avoid direct sun" aria-label="Avoid direct sun" d="M553 109H987V645H553Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Avoid direct sun</title>
+    </path></g><g id="cooling-food" data-name="Cooling food" aria-label="Cooling food" class="interactive-region"><path data-name="Cooling food" aria-label="Cooling food" d="M90 693H524V1228H90Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Cooling food</title>
+    </path></g><g id="hydrating-drinks" data-name="Hydrating drinks" aria-label="Hydrating drinks" class="interactive-region"><path data-name="Hydrating drinks" aria-label="Hydrating drinks" d="M553 693H987V1228H553Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Hydrating drinks</title>
+    </path></g><g id="light-clothing" data-name="Light clothing" aria-label="Light clothing" class="interactive-region"><path data-name="Light clothing" aria-label="Light clothing" d="M90 1276H524V1812H90Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Light clothing</title>
+    </path></g><g id="medical-help" data-name="Medical help" aria-label="Medical help" class="interactive-region"><path data-name="Medical help" aria-label="Medical help" d="M553 1276H987V1812H553Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Medical help</title>
+    </path></g></svg>

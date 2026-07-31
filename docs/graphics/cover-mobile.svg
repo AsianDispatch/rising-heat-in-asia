@@ -1,0 +1,133 @@
+<svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1920" id="cover-svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+  <defs>
+    <style>
+		#cover-svg .cls-1 {
+        isolation: isolate;
+      }
+		#cover-svg .cls-2 {
+        opacity: .36;
+      }
+    </style>
+  </defs>
+  <g id="Background">
+    <g id="Background_Image" data-name="Background Image">
+      <image id="Background_Image-2" data-name="Background Image-2" class="cls-1" width="1924" height="3357" transform="translate(-30.79 -14.47) scale(.58)" href="graphics/cover-mobile/cover-mobile-01.webp" xlink:href="graphics/cover-mobile/cover-mobile-01.webp"/>
+    </g>
+    <g id="BG_Fill_Image" data-name="BG Fill Image">
+      <image id="BG_Fill_Image-2" data-name="BG Fill Image-2" class="cls-1" width="1925" height="3411" transform="translate(-30.79 -14.62) scale(.58 .56)" href="graphics/cover-mobile/cover-mobile-02.webp" xlink:href="graphics/cover-mobile/cover-mobile-02.webp"/>
+    </g>
+    <g id="Bg_Stroke_Image" data-name="Bg Stroke Image" class="cls-2">
+      <image id="Bg_Stroke_Image-2" data-name="Bg Stroke Image-2" class="cls-1" width="1936" height="2518" transform="translate(-30.79 496.75) scale(.59 .57)" href="graphics/cover-mobile/cover-mobile-03.webp" xlink:href="graphics/cover-mobile/cover-mobile-03.webp"/>
+    </g>
+    <g id="Background_effect_Image" data-name="Background effect Image">
+      <image id="Background_effect_Image-2" data-name="Background effect Image-2" class="cls-1" width="1817" height="374" transform="translate(-410.9705 1556.7665)" href="graphics/cover-mobile/cover-mobile-04.webp" xlink:href="graphics/cover-mobile/cover-mobile-04.webp"/>
+    </g>
+  </g>
+  <g id="Elements">
+    <g id="Elements_Fill_Image" data-name="Elements Fill Image">
+      <image id="Elements_Fill_Image-2" data-name="Elements Fill Image-2" class="cls-1" width="462" height="364" transform="translate(57.0963 1555.9739)" href="graphics/cover-mobile/cover-mobile-05.webp" xlink:href="graphics/cover-mobile/cover-mobile-05.webp"/>
+    </g>
+    <g id="Elements_Fill_Image-3" data-name="Elements Fill Image-3">
+      <image id="Elements_Fill_Image-4" data-name="Elements Fill Image-4" class="cls-1" width="1312" height="327" transform="translate(3.9724 1479.9739)" href="graphics/cover-mobile/cover-mobile-06.webp" xlink:href="graphics/cover-mobile/cover-mobile-06.webp"/>
+    </g>
+    <g id="Elements_Outline_Image" data-name="Elements Outline Image">
+      <image id="Elements_Outline_Image-2" data-name="Elements Outline Image-2" class="cls-1" width="497" height="398" transform="translate(4.0861 1521.9739)" href="graphics/cover-mobile/cover-mobile-07.webp" xlink:href="graphics/cover-mobile/cover-mobile-07.webp"/>
+    </g>
+  </g>
+  <g id="Sun_Image" data-name="Sun Image">
+    <image id="Sun_Image-2" data-name="Sun Image-2" class="cls-1" width="286" height="280" transform="translate(107.6 568.6) scale(1 1.04)" href="graphics/cover-mobile/cover-mobile-08.webp" xlink:href="graphics/cover-mobile/cover-mobile-08.webp"/>
+  </g>
+  <g id="Human_Body" data-name="Human Body">
+    <g id="Body">
+      <g id="Pixel_layer_Image" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-2" data-name="Pixel layer Image-2" class="cls-1" width="592" height="955" transform="translate(252.97 736.81) scale(1.24)" href="graphics/cover-mobile/cover-mobile-09.webp" xlink:href="graphics/cover-mobile/cover-mobile-09.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-3" data-name="Pixel layer Image-3">
+        <image id="Pixel_layer_Image-4" data-name="Pixel layer Image-4" class="cls-1" width="591" height="925" transform="translate(250.48 774.11) scale(1.24)" href="graphics/cover-mobile/cover-mobile-10.webp" xlink:href="graphics/cover-mobile/cover-mobile-10.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-5" data-name="Pixel layer Image-5">
+        <image id="Pixel_layer_Image-6" data-name="Pixel layer Image-6" class="cls-1" width="368" height="864" transform="translate(371.35 850.96) scale(1.23)" href="graphics/cover-mobile/cover-mobile-11.webp" xlink:href="graphics/cover-mobile/cover-mobile-11.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-7" data-name="Pixel layer Image-7">
+        <image id="Pixel_layer_Image-8" data-name="Pixel layer Image-8" class="cls-1" width="345" height="647" transform="translate(387.54 873.21) scale(1.24)" href="graphics/cover-mobile/cover-mobile-12.webp" xlink:href="graphics/cover-mobile/cover-mobile-12.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-9" data-name="Pixel layer Image-9">
+        <image id="Pixel_layer_Image-10" data-name="Pixel layer Image-10" class="cls-1" width="249" height="236" transform="translate(504.74 713.86) scale(1.23)" href="graphics/cover-mobile/cover-mobile-13.webp" xlink:href="graphics/cover-mobile/cover-mobile-13.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-11" data-name="Pixel layer Image-11">
+        <image id="Pixel_layer_Image-12" data-name="Pixel layer Image-12" class="cls-1" width="587" height="923" transform="translate(257.96 775.99) scale(1.24)" href="graphics/cover-mobile/cover-mobile-14.webp" xlink:href="graphics/cover-mobile/cover-mobile-14.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-13" data-name="Pixel layer Image-13">
+        <image id="Pixel_layer_Image-14" data-name="Pixel layer Image-14" class="cls-1" width="592" height="794" transform="translate(257.96 936.3) scale(1.24)" href="graphics/cover-mobile/cover-mobile-15.webp" xlink:href="graphics/cover-mobile/cover-mobile-15.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-15" data-name="Pixel layer Image-15">
+        <image id="Pixel_layer_Image-16" data-name="Pixel layer Image-16" class="cls-1" width="575" height="672" transform="translate(268.2782 1089.0259) scale(1.2383)" href="graphics/cover-mobile/cover-mobile-16.webp" xlink:href="graphics/cover-mobile/cover-mobile-16.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-17" data-name="Pixel layer Image-17">
+        <image id="Pixel_layer_Image-18" data-name="Pixel layer Image-18" class="cls-1" width="599" height="959" transform="translate(255.47 731.81) scale(1.24)" href="graphics/cover-mobile/cover-mobile-17.webp" xlink:href="graphics/cover-mobile/cover-mobile-17.webp"/>
+      </g>
+    </g>
+    <g id="Lungs">
+      <g id="Lungs_Fill_Image" data-name="Lungs Fill Image">
+        <image id="Lungs_Fill_Image-2" data-name="Lungs Fill Image-2" class="cls-1" width="317" height="457" transform="translate(411.22 890.11) scale(1.24)" href="graphics/cover-mobile/cover-mobile-18.webp" xlink:href="graphics/cover-mobile/cover-mobile-18.webp"/>
+      </g>
+      <g id="Lungs_Outline_Image" data-name="Lungs Outline Image">
+        <image id="Lungs_Outline_Image-2" data-name="Lungs Outline Image-2" class="cls-1" width="317" height="455" transform="translate(411.22 892.59) scale(1.24)" href="graphics/cover-mobile/cover-mobile-19.webp" xlink:href="graphics/cover-mobile/cover-mobile-19.webp"/>
+      </g>
+    </g>
+    <g id="Stomach">
+      <g id="Stomach_Fill_Image" data-name="Stomach Fill Image">
+        <image id="Stomach_Fill_Image-2" data-name="Stomach Fill Image-2" class="cls-1" width="177" height="209" transform="translate(540.805 1388.1929) scale(1.2319)" href="graphics/cover-mobile/cover-mobile-20.webp" xlink:href="graphics/cover-mobile/cover-mobile-20.webp"/>
+      </g>
+      <g id="Stomach_Outline_Image" data-name="Stomach Outline Image">
+        <image id="Stomach_Outline_Image-2" data-name="Stomach Outline Image-2" class="cls-1" width="177" height="209" transform="translate(540.805 1386.9468) scale(1.2319)" href="graphics/cover-mobile/cover-mobile-21.webp" xlink:href="graphics/cover-mobile/cover-mobile-21.webp"/>
+      </g>
+    </g>
+    <g id="Kidney_Fill_Image" data-name="Kidney Fill Image">
+      <image id="Kidney_Fill_Image-2" data-name="Kidney Fill Image-2" class="cls-1" width="256" height="121" transform="translate(475.5328 1506.3401) scale(1.2254)" href="graphics/cover-mobile/cover-mobile-22.webp" xlink:href="graphics/cover-mobile/cover-mobile-22.webp"/>
+    </g>
+    <g id="Heart">
+      <g id="Heart_Fill_Image" data-name="Heart Fill Image">
+        <image id="Heart_Fill_Image-2" data-name="Heart Fill Image-2" class="cls-1" width="107" height="148" transform="translate(557.0034 1218.7468) scale(1.2344)" href="graphics/cover-mobile/cover-mobile-23.webp" xlink:href="graphics/cover-mobile/cover-mobile-23.webp"/>
+      </g>
+      <g id="Heart_Outline_Image" data-name="Heart Outline Image">
+        <image id="Heart_Outline_Image-2" data-name="Heart Outline Image-2" class="cls-1" width="106" height="144" transform="translate(557.0034 1221.2235) scale(1.2343)" href="graphics/cover-mobile/cover-mobile-24.webp" xlink:href="graphics/cover-mobile/cover-mobile-24.webp"/>
+      </g>
+    </g>
+    <g id="Liver">
+      <g id="Liver_Fill_Image" data-name="Liver Fill Image">
+        <image id="Liver_Fill_Image-2" data-name="Liver Fill Image-2" class="cls-1" width="224" height="144" transform="translate(433.7161 1399.1819) scale(1.2287)" href="graphics/cover-mobile/cover-mobile-25.webp" xlink:href="graphics/cover-mobile/cover-mobile-25.webp"/>
+      </g>
+      <g id="Liver_Outline_Image" data-name="Liver Outline Image">
+        <image id="Liver_Outline_Image-2" data-name="Liver Outline Image-2" class="cls-1" width="224" height="145" transform="translate(433.7027 1397.9358) scale(1.2289)" href="graphics/cover-mobile/cover-mobile-26.webp" xlink:href="graphics/cover-mobile/cover-mobile-26.webp"/>
+      </g>
+    </g>
+    <g id="Small_Intestine" data-name="Small Intestine">
+      <g id="Intestine_Fill_Image" data-name="Intestine Fill Image">
+        <image id="Intestine_Fill_Image-2" data-name="Intestine Fill Image-2" class="cls-1" width="221" height="175" transform="translate(480.7004 1677.0455) scale(1.2318)" href="graphics/cover-mobile/cover-mobile-27.webp" xlink:href="graphics/cover-mobile/cover-mobile-27.webp"/>
+      </g>
+      <g id="Intestine_curve_Image" data-name="Intestine curve Image">
+        <image id="Intestine_curve_Image-2" data-name="Intestine curve Image-2" class="cls-1" width="216" height="146" transform="translate(484.7083 1695.7358) scale(1.2289)" href="graphics/cover-mobile/cover-mobile-28.webp" xlink:href="graphics/cover-mobile/cover-mobile-28.webp"/>
+      </g>
+      <g id="Intestine_Outline_Image" data-name="Intestine Outline Image">
+        <image id="Intestine_Outline_Image-2" data-name="Intestine Outline Image-2" class="cls-1" width="212" height="139" transform="translate(487.2573 1699.4739) scale(1.2281)" href="graphics/cover-mobile/cover-mobile-29.webp" xlink:href="graphics/cover-mobile/cover-mobile-29.webp"/>
+      </g>
+    </g>
+    <g id="Large_Intestine" data-name="Large Intestine">
+      <g id="Intestine_Fill_Image-3" data-name="Intestine Fill Image-3">
+        <image id="Intestine_Fill_Image-4" data-name="Intestine Fill Image-4" class="cls-1" width="308" height="246" transform="translate(430.2228 1617.2362) scale(1.2359)" href="graphics/cover-mobile/cover-mobile-30.webp" xlink:href="graphics/cover-mobile/cover-mobile-30.webp"/>
+      </g>
+      <g id="Intestine_Outline_Image-3" data-name="Intestine Outline Image-3">
+        <image id="Intestine_Outline_Image-4" data-name="Intestine Outline Image-4" class="cls-1" width="307" height="245" transform="translate(431.4702 1618.4823) scale(1.2358)" href="graphics/cover-mobile/cover-mobile-31.webp" xlink:href="graphics/cover-mobile/cover-mobile-31.webp"/>
+      </g>
+    </g>
+    <g id="Brain">
+      <g id="Brain_Fill_Image" data-name="Brain Fill Image">
+        <image id="Brain_Fill_Image-2" data-name="Brain Fill Image-2" class="cls-1" width="146" height="280" transform="translate(524.61 756.8) scale(1.24)" href="graphics/cover-mobile/cover-mobile-32.webp" xlink:href="graphics/cover-mobile/cover-mobile-32.webp"/>
+      </g>
+      <g id="Brain_Outline_Image" data-name="Brain Outline Image">
+        <image id="Brain_Outline_Image-2" data-name="Brain Outline Image-2" class="cls-1" width="147" height="313" transform="translate(522.12 755.69) scale(1.24)" href="graphics/cover-mobile/cover-mobile-33.webp" xlink:href="graphics/cover-mobile/cover-mobile-33.webp"/>
+      </g>
+    </g>
+  </g>
+</svg>

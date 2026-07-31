@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" id="tips-svg" preserveAspectRatio="xMidYMid meet" width="100%" height="100%">
+  <title>Six clickable cooling-tip illustrations</title>
+  <desc>Six rectangular interactive regions arranged in two rows of three.</desc>
+
+  <!-- The transparent artwork is embedded so this SVG is a portable, single file. -->
+  <image x="0" y="0" width="1920" height="1080" preserveAspectRatio="none" href="graphics/cooltips/cooltips-01.webp" xlink:href="graphics/cooltips/cooltips-01.webp" />
+
+  <!--
+    These are the only six path elements in the SVG. Their near-transparent fills
+    preserve the artwork while keeping the complete box areas available as hit targets.
+  -->
+  
+<g id="water-bottle" data-name="Water bottle" aria-label="Water bottle" class="interactive-region"><path data-name="Water bottle" aria-label="Water bottle" d="M32 27H623V521H32Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Water bottle</title>
+    </path></g><g id="avoid-direct-sun" data-name="Avoid direct sun" aria-label="Avoid direct sun" class="interactive-region"><path data-name="Avoid direct sun" aria-label="Avoid direct sun" d="M663 27H1255V521H663Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Avoid direct sun</title>
+    </path></g><g id="light-clothing" data-name="Light clothing" aria-label="Light clothing" class="interactive-region"><path data-name="Light clothing" aria-label="Light clothing" d="M1294 27H1885V521H1294Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Light clothing</title>
+    </path></g><g id="cooling-food" data-name="Cooling food" aria-label="Cooling food" class="interactive-region"><path data-name="Cooling food" aria-label="Cooling food" d="M32 559H623V1052H32Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Cooling food</title>
+    </path></g><g id="hydrating-drinks" data-name="Hydrating drinks" aria-label="Hydrating drinks" class="interactive-region"><path data-name="Hydrating drinks" aria-label="Hydrating drinks" d="M663 559H1255V1052H663Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Hydrating drinks</title>
+    </path></g><g id="medical-help" data-name="Medical help" aria-label="Medical help" class="interactive-region"><path data-name="Medical help" aria-label="Medical help" d="M1294 559H1885V1052H1294Z" fill="#ffffff" fill-opacity="0.001" stroke="none" pointer-events="all" style="cursor:pointer">
+      <title>Medical help</title>
+    </path></g></svg>

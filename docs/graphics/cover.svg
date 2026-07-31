@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" id="cover-svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+  <defs>
+    <style>
+		#cover-svg .cls-1 {
+        opacity: .36;
+      }
+    </style>
+  </defs>
+  <g id="Background">
+    <g id="Background_Image" data-name="Background Image">
+      <image id="Background_Image-2" data-name="Background Image" width="1920" height="1080" href="graphics/cover/cover-01.webp" xlink:href="graphics/cover/cover-01.webp"/>
+    </g>
+    <g id="BG_Fill_Image" data-name="BG Fill Image">
+      <image id="BG_Fill_Image-2" data-name="BG Fill Image" width="1920" height="1080" href="graphics/cover/cover-02.webp" xlink:href="graphics/cover/cover-02.webp"/>
+    </g>
+    <g id="Bg_Stroke_Image" data-name="Bg Stroke Image" class="cls-1">
+      <image id="Bg_Stroke_Image-2" data-name="Bg Stroke Image" width="1920" height="887" transform="translate(0 193)" href="graphics/cover/cover-03.webp" xlink:href="graphics/cover/cover-03.webp"/>
+    </g>
+    <g id="Background_effect_Image" data-name="Background effect Image">
+      <image id="Background_effect_Image-2" data-name="Background effect Image" width="1819" height="373" transform="translate(101 707)" href="graphics/cover/cover-04.webp" xlink:href="graphics/cover/cover-04.webp"/>
+    </g>
+  </g>
+  <g id="Elements">
+    <g id="Elements_Fill_Image" data-name="Elements Fill Image">
+      <image id="Elements_Fill_Image-2" data-name="Elements Fill Image" width="461" height="363" transform="translate(662 717)" href="graphics/cover/cover-05.webp" xlink:href="graphics/cover/cover-05.webp"/>
+    </g>
+    <g id="Elements_Fill_Image-3" data-name="Elements Fill Image">
+      <image id="Elements_Fill_Image-4" data-name="Elements Fill Image" width="1314" height="326" transform="translate(606 641)" href="graphics/cover/cover-06.webp" xlink:href="graphics/cover/cover-06.webp"/>
+    </g>
+    <g id="Elements_Outline_Image" data-name="Elements Outline Image">
+      <image id="Elements_Outline_Image-2" data-name="Elements Outline Image" width="496" height="397" transform="translate(609 683)" href="graphics/cover/cover-07.webp" xlink:href="graphics/cover/cover-07.webp"/>
+    </g>
+  </g>
+  <g id="Sun_Image" data-name="Sun Image">
+    <image id="Sun_Image-2" data-name="Sun Image" width="283" height="268" transform="translate(855 51)" href="graphics/cover/cover-08.webp" xlink:href="graphics/cover/cover-08.webp"/>
+  </g>
+  <g id="Human_Body" data-name="Human Body">
+    <g id="Body">
+      <g id="Pixel_layer_Image" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-2" data-name="Pixel layer Image" width="589" height="951" transform="translate(1073 129)" href="graphics/cover/cover-09.webp" xlink:href="graphics/cover/cover-09.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-3" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-4" data-name="Pixel layer Image" width="588" height="921" transform="translate(1071 159)" href="graphics/cover/cover-10.webp" xlink:href="graphics/cover/cover-10.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-5" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-6" data-name="Pixel layer Image" width="365" height="861" transform="translate(1168 219)" href="graphics/cover/cover-11.webp" xlink:href="graphics/cover/cover-11.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-7" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-8" data-name="Pixel layer Image" width="343" height="645" transform="translate(1181 238)" href="graphics/cover/cover-12.webp" xlink:href="graphics/cover/cover-12.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-9" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-10" data-name="Pixel layer Image" width="247" height="234" transform="translate(1275 111)" href="graphics/cover/cover-13.webp" xlink:href="graphics/cover/cover-13.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-11" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-12" data-name="Pixel layer Image" width="584" height="920" transform="translate(1077 160)" href="graphics/cover/cover-14.webp" xlink:href="graphics/cover/cover-14.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-13" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-14" data-name="Pixel layer Image" width="589" height="791" transform="translate(1077 289)" href="graphics/cover/cover-15.webp" xlink:href="graphics/cover/cover-15.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-15" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-16" data-name="Pixel layer Image" width="572" height="668" transform="translate(1085 412)" href="graphics/cover/cover-16.webp" xlink:href="graphics/cover/cover-16.webp"/>
+      </g>
+      <g id="Pixel_layer_Image-17" data-name="Pixel layer Image">
+        <image id="Pixel_layer_Image-18" data-name="Pixel layer Image" width="596" height="955" transform="translate(1075 125)" href="graphics/cover/cover-17.webp" xlink:href="graphics/cover/cover-17.webp"/>
+      </g>
+    </g>
+    <g id="Lungs">
+      <g id="Lungs_Fill_Image" data-name="Lungs Fill Image">
+        <image id="Lungs_Fill_Image-2" data-name="Lungs Fill Image" width="315" height="455" transform="translate(1200 252)" href="graphics/cover/cover-18.webp" xlink:href="graphics/cover/cover-18.webp"/>
+      </g>
+      <g id="Lungs_Outline_Image" data-name="Lungs Outline Image">
+        <image id="Lungs_Outline_Image-2" data-name="Lungs Outline Image" width="315" height="453" transform="translate(1200 254)" href="graphics/cover/cover-19.webp" xlink:href="graphics/cover/cover-19.webp"/>
+      </g>
+    </g>
+    <g id="Stomach">
+      <g id="Stomach_Fill_Image" data-name="Stomach Fill Image">
+        <image id="Stomach_Fill_Image-2" data-name="Stomach Fill Image" width="175" height="207" transform="translate(1304 652)" href="graphics/cover/cover-20.webp" xlink:href="graphics/cover/cover-20.webp"/>
+      </g>
+      <g id="Stomach_Outline_Image" data-name="Stomach Outline Image">
+        <image id="Stomach_Outline_Image-2" data-name="Stomach Outline Image" width="175" height="207" transform="translate(1304 651)" href="graphics/cover/cover-21.webp" xlink:href="graphics/cover/cover-21.webp"/>
+      </g>
+    </g>
+    <g id="Kidney_Fill_Image" data-name="Kidney Fill Image">
+      <image id="Kidney_Fill_Image-2" data-name="Kidney Fill Image" width="255" height="119" transform="translate(1250 747)" href="graphics/cover/cover-22.webp" xlink:href="graphics/cover/cover-22.webp"/>
+    </g>
+    <g id="Heart">
+      <g id="Heart_Fill_Image" data-name="Heart Fill Image">
+        <image id="Heart_Fill_Image-2" data-name="Heart Fill Image" width="106" height="147" transform="translate(1317 516)" href="graphics/cover/cover-23.webp" xlink:href="graphics/cover/cover-23.webp"/>
+      </g>
+      <g id="Heart_Outline_Image" data-name="Heart Outline Image">
+        <image id="Heart_Outline_Image-2" data-name="Heart Outline Image" width="105" height="143" transform="translate(1317 518)" href="graphics/cover/cover-24.webp" xlink:href="graphics/cover/cover-24.webp"/>
+      </g>
+    </g>
+    <g id="Liver">
+      <g id="Liver_Fill_Image" data-name="Liver Fill Image">
+        <image id="Liver_Fill_Image-2" data-name="Liver Fill Image" width="223" height="142" transform="translate(1217 661)" href="graphics/cover/cover-25.webp" xlink:href="graphics/cover/cover-25.webp"/>
+      </g>
+      <g id="Liver_Outline_Image" data-name="Liver Outline Image">
+        <image id="Liver_Outline_Image-2" data-name="Liver Outline Image" width="223" height="143" transform="translate(1217 660)" href="graphics/cover/cover-26.webp" xlink:href="graphics/cover/cover-26.webp"/>
+      </g>
+    </g>
+    <g id="Small_Intestine" data-name="Small Intestine">
+      <g id="Intestine_Fill_Image" data-name="Intestine Fill Image">
+        <image id="Intestine_Fill_Image-2" data-name="Intestine Fill Image" width="220" height="173" transform="translate(1255 884)" href="graphics/cover/cover-27.webp" xlink:href="graphics/cover/cover-27.webp"/>
+      </g>
+      <g id="Intestine_curve_Image" data-name="Intestine curve Image">
+        <image id="Intestine_curve_Image-2" data-name="Intestine curve Image" width="215" height="144" transform="translate(1258 899)" href="graphics/cover/cover-28.webp" xlink:href="graphics/cover/cover-28.webp"/>
+      </g>
+      <g id="Intestine_Outline_Image" data-name="Intestine Outline Image">
+        <image id="Intestine_Outline_Image-2" data-name="Intestine Outline Image" width="211" height="137" transform="translate(1260 902)" href="graphics/cover/cover-29.webp" xlink:href="graphics/cover/cover-29.webp"/>
+      </g>
+    </g>
+    <g id="Large_Intestine" data-name="Large Intestine">
+      <g id="Intestine_Fill_Image-3" data-name="Intestine Fill Image">
+        <image id="Intestine_Fill_Image-4" data-name="Intestine Fill Image" width="306" height="244" transform="translate(1215 836)" href="graphics/cover/cover-30.webp" xlink:href="graphics/cover/cover-30.webp"/>
+      </g>
+      <g id="Intestine_Outline_Image-3" data-name="Intestine Outline Image">
+        <image id="Intestine_Outline_Image-4" data-name="Intestine Outline Image" width="305" height="243" transform="translate(1216 837)" href="graphics/cover/cover-31.webp" xlink:href="graphics/cover/cover-31.webp"/>
+      </g>
+    </g>
+    <g id="Brain">
+      <g id="Brain_Fill_Image" data-name="Brain Fill Image">
+        <image id="Brain_Fill_Image-2" data-name="Brain Fill Image" width="145" height="279" transform="translate(1291 145)" href="graphics/cover/cover-32.webp" xlink:href="graphics/cover/cover-32.webp"/>
+      </g>
+      <g id="Brain_Outline_Image" data-name="Brain Outline Image">
+        <image id="Brain_Outline_Image-2" data-name="Brain Outline Image" width="146" height="312" transform="translate(1289 144)" href="graphics/cover/cover-33.webp" xlink:href="graphics/cover/cover-33.webp"/>
+      </g>
+    </g>
+  </g>
+</svg>

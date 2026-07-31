@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+*.log
+
+# Local editor/agent config
+.claude/
+
+# NOT ignored on purpose:
+#   docs/    — the built site; GitHub Pages serves it straight from this folder
+#   public/  — pipeline output, needed by `npm run build`
