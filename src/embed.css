@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Container base for the script embed.
+
+   Everything else the story needs comes from app.css, whose selectors are
+   rewritten at build time to sit under #rising-heat — `body` among them, so the
+   container inherits the story's own typography and background. This file only
+   adds what a container needs and a document does not.
+   ========================================================================== */
+
+#rising-heat {
+  /* Anchors the loading curtain, which must not cover the publisher's page.
+
+     Note what is deliberately absent: no `transform`, no `overflow`, no
+     `filter`, no `contain`. Any one of those would make this element a
+     containing block for its fixed/sticky descendants, and every pinned scene
+     in the story would stop pinning. If a theme wrapper sets them, the scenes
+     break and no change here can rescue them. */
+  position: relative;
+
+  /* The `*` reset in app.css matches descendants, not the container itself. */
+  box-sizing: border-box;
+
+  /* A publisher's article styles are inherited into this subtree, so the few
+     that would visibly distort the story are reset rather than trusted. */
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  font-style: normal;
+}
+
+/* The story is composed full-bleed. The entry measures the real breakout in JS
+   — `100vw` includes the scrollbar and would push the publisher's page sideways
+   by its width — but this keeps the layout close if scripting sets it late. */
+#rising-heat[data-full-bleed='true'] {
+  width: 100%;
+}
+
+#rising-heat :where(p, h1, h2, h3, ul, ol, li, figure, blockquote) {
+  /* A publisher may drop the story inside their content column, where rules
+     like `.entry-content p { margin: 0 0 24px }` would reach it. This discards
+     them — but `revert`, not `0`: the story was authored on a bare page and
+     inherits the browser's own defaults where it sets nothing itself, so
+     zeroing these silently changed spacing the design depends on (the quote
+     blocks lost their top margin). `revert` rolls back to the user-agent
+     stylesheet, which is exactly "as if the theme had no rule".
+
+     Kept at :where() specificity so every one of the story's own rules still
+     outranks it. */
+  margin-block: revert;
+}

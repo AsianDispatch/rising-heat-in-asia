@@ -60,24 +60,11 @@
   box-sizing: border-box;
 }
 
-html {
-  /* The story is embedded in a CMS iframe; never let it scroll sideways. */
-  overflow-x: hidden;
-  scroll-behavior: auto;
-}
-
-/* Set from main.js only when the story is actually inside a frame. Scrolling
-   still works exactly as before — the bar is hidden, not the overflow — so the
-   host page's scrollbar is the only one the reader sees. */
-html.is-embedded {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-html.is-embedded::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
+/* Rules that style the *document* live in document.css, which only the
+   standalone build loads. As a script embed the document belongs to the
+   publisher, and nothing here may reach it — every selector below is rewritten
+   to sit under the story's own container at build time (see
+   vite.embed.config.js), so `body` becomes that container rather than theirs. */
 
 body {
   margin: 0;

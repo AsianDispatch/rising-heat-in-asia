@@ -6,7 +6,8 @@
   "scripts": {
     "assets": "node scripts/optimize-assets.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --config vite.embed.config.js",
+    "build:embed": "vite build --config vite.embed.config.js",
     "preview": "vite preview",
     "prepare-site": "npm run assets && npm run build"
   },

@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Document-level rules — standalone build only.
+
+   These style `html` itself, so they belong to whoever owns the page. That is
+   us at the story's own URL, and the publisher when the story is injected into
+   their article as a script. main.js loads this file; embed.js deliberately
+   does not.
+   ========================================================================== */
+
+html {
+  /* Nothing in the story may scroll the page sideways. */
+  overflow-x: hidden;
+  scroll-behavior: auto;
+}
+
+/* Set from main.js only when the story is actually inside a frame. Scrolling
+   still works exactly as before — the bar is hidden, not the overflow — so the
+   host page's scrollbar is the only one the reader sees. Kept for the iframe
+   embed, which remains a supported way to run the story. */
+html.is-embedded {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.is-embedded::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}

@@ -10,6 +10,13 @@
   import FutureScene from './lib/FutureScene.svelte';
   import { onBreakpointChange } from './lib/viewport.js';
 
+  /**
+   * `embedded` — the story is running inside the publisher's own page rather
+   * than owning the document. It changes what the story is allowed to do to the
+   * page around it: no full-page curtain, and no reload on rotation.
+   */
+  let { embedded = false, onremount } = $props();
+
   // The cover reveal is the first thing anyone sees, so hold it until the
   // artwork has decoded and the webfonts are in — a headline that reflows or an
   // illustration that pops in halfway through the scroll ruins the effect.
@@ -45,6 +52,14 @@
      * artwork in place and only the CSS responds.
      */
     const stopWatching = onBreakpointChange(() => {
+      // Embedded, the page is not ours to reload — doing so would throw away
+      // the publisher's article and anything else on it. The entry rebuilds
+      // just the story in place instead, which achieves the same re-measure.
+      if (embedded) {
+        onremount?.();
+        return;
+      }
+
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       sessionStorage.setItem(RESUME_KEY, scrollable > 0 ? String(window.scrollY / scrollable) : '0');
       window.location.reload();
@@ -58,7 +73,7 @@
 </script>
 
 {#if !ready}
-  <div class="curtain" aria-hidden="true">
+  <div class="curtain" class:curtain--contained={embedded} aria-hidden="true">
     <span class="curtain__sun"></span>
   </div>
 {/if}
@@ -109,6 +124,15 @@
     display: grid;
     place-items: center;
     background: var(--paper);
+  }
+
+  /* Embedded, a fixed curtain would black out the publisher's whole page —
+     including their masthead and anything the reader had scrolled to. Pinned
+     to the top of the story instead, where the reader is when it shows. */
+  .curtain--contained {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 100svh;
   }
 
   .curtain__sun {
