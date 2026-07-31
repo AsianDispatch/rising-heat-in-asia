@@ -9,6 +9,46 @@ if ('scrollRestoration' in history) {
 }
 
 /**
+ * Embedded in a CMS the story sits in an iframe, and the reader then sees two
+ * scrollbars side by side: the host page's and ours. Ours is the redundant one
+ * — it measures a frame the reader does not think of as a separate document —
+ * so it is hidden, and only when we really are framed. Viewed directly at its
+ * own URL the story keeps a normal scrollbar, which matters for review.
+ *
+ * Comparing window references is safe across origins; reading into `top` would
+ * not be.
+ */
+if (window.self !== window.top) {
+  document.documentElement.classList.add('is-embedded');
+
+  /**
+   * Tells the host page when the reader has started reading.
+   *
+   * A full-height iframe swallows the wheel: with the pointer over the story,
+   * scrolling moves *our* document and the host page stays at its own scroll 0
+   * forever. So the host's masthead never leaves, and any hide-on-scroll logic
+   * in its theme never fires either — it is waiting for a scroll event that
+   * will not come. The only place that knows the reader has begun is in here,
+   * so we say so.
+   *
+   * Fires only on the transition, not per scroll event. The payload is a single
+   * boolean and carries nothing about the reader, which is why '*' is an
+   * acceptable target: the story does not know which origin will embed it.
+   */
+  let wasScrolled = null;
+
+  const reportScroll = () => {
+    const isScrolled = window.scrollY > 40;
+    if (isScrolled === wasScrolled) return;
+    wasScrolled = isScrolled;
+    window.parent.postMessage({ type: 'rising-heat:scroll', scrolled: isScrolled }, '*');
+  };
+
+  window.addEventListener('scroll', reportScroll, { passive: true });
+  reportScroll();
+}
+
+/**
  * Puts the reader back where they were after a breakpoint reload (see the
  * `onBreakpointChange` handler in App.svelte).
  *

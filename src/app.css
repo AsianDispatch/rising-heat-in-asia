@@ -66,6 +66,19 @@ html {
   scroll-behavior: auto;
 }
 
+/* Set from main.js only when the story is actually inside a frame. Scrolling
+   still works exactly as before — the bar is hidden, not the overflow — so the
+   host page's scrollbar is the only one the reader sees. */
+html.is-embedded {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html.is-embedded::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
 body {
   margin: 0;
   background: var(--paper);
